@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Earn Hub | Earn Real Money Daily</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===================== VARIABLES ===================== */
+:root {
+  --bg:          #0a0b10;
+  --bg2:         #0e1018;
+  --card:        rgba(255,255,255,0.035);
+  --card-b:      rgba(0,255,136,0.10);
+  --green:       #00ff88;
+  --green2:      #00cc6a;
+  --green-glow:  rgba(0,255,136,0.08);
+  --yellow:      #f0c000;
+  --red:         #ff4d4d;
+  --blue:        #38bdf8;
+  --purple:      #a78bfa;
+  --text:        #f0f6fc;
+  --dim:         #8b949e;
+  --dim2:        #3d4452;
+  --glass:       rgba(14,16,24,0.88);
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(0,255,136,0.06), transparent),
+    radial-gradient(ellipse 40% 30% at 90% 90%,  rgba(0,180,90,0.04),  transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green2); border-radius: 10px; }
+
+/* ===================== LOADER ===================== */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  z-index: 99999;
+  transition: opacity .5s ease;
+}
+#loader.hide { opacity: 0; pointer-events: none; }
+.ld-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 800;
+  color: var(--green);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  animation: ldPulse 1.6s ease-in-out infinite;
+}
+.ld-sub { font-size: 12px; color: var(--dim); letter-spacing: 2px; margin-bottom: 32px; }
+.ld-bar { width: 200px; height: 2px; background: rgba(0,255,136,0.1); border-radius: 10px; overflow: hidden; }
+.ld-fill { height: 100%; background: linear-gradient(90deg, var(--green2), var(--green)); animation: ldLoad 1.4s ease forwards; }
+@keyframes ldLoad   { from { width: 0; } to { width: 100%; } }
+@keyframes ldPulse  { 0%,100% { opacity:1; text-shadow: 0 0 24px rgba(0,255,136,.5); } 50% { opacity:.55; text-shadow:none; } }
+
+/* ===================== TOAST ===================== */
+#toast-wrap {
+  position: fixed; top: 18px; right: 18px;
+  z-index: 9999;
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: 320px; width: calc(100% - 36px);
+}
+.toast {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--card-b);
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  animation: tIn .3s ease;
+}
+.toast i { flex-shrink: 0; font-size: 15px; }
+.toast.ok  { border-color: rgba(0,255,136,.4);  color: var(--green);  }
+.toast.err { border-color: rgba(255,77,77,.4);  color: var(--red);   }
+.toast.inf { border-color: rgba(240,192,0,.35); color: var(--yellow); }
+.toast.out { animation: tOut .3s ease forwards; }
+@keyframes tIn  { from { transform: translateX(110%); opacity:0; } to { transform: translateX(0); opacity:1; } }
+@keyframes tOut { from { transform: translateX(0); opacity:1; } to { transform: translateX(110%); opacity:0; } }
+
+/* ===================== BUTTONS ===================== */
+.btn {
+  background: linear-gradient(135deg, var(--green), var(--green2));
+  color: #000;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: .25s;
+  text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,255,136,.32); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 12px;
+  cursor: pointer; letter-spacing: .5px; transition: .25s;
+}
+.btn-outline:hover { background: var(--green-glow); }
+.btn-sm   { padding: 7px 14px; font-size: 11px; }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ===================== CARDS ===================== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  transition: border-color .25s;
+}
+.card:hover { border-color: rgba(0,255,136,.22); }
+
+/* ===================== NAV ===================== */
+nav {
+  position: sticky; top: 0; z-index: 500;
+  background: rgba(10,11,16,.95);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(0,255,136,.07);
+  padding: 13px 0;
+}
+.nav-in {
+  max-width: 1200px; margin: 0 auto; padding: 0 22px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 19px; font-weight: 800; color: var(--green);
+  letter-spacing: 1px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+.logo span { color: var(--text); }
+.nav-links { display: flex; gap: 3px; list-style: none; }
+.nav-links a {
+  color: var(--dim);
+  font-size: 13px; font-weight: 500;
+  padding: 7px 13px; border-radius: 8px;
+  transition: .2s; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-links a:hover, .nav-links a.on { color: var(--green); background: var(--green-glow); }
+.nav-r { display: flex; align-items: center; gap: 10px; }
+.pts-badge {
+  background: var(--green-glow);
+  border: 1px solid var(--card-b);
+  border-radius: 8px; padding: 5px 13px;
+  font-size: 12px; font-weight: 700;
+  color: var(--green); font-family: 'Syne', sans-serif;
+  letter-spacing: .5px;
+}
+
+/* ===================== SECTIONS ===================== */
+.sec {
+  display: none;
+  min-height: calc(100vh - 64px);
+  padding: 30px 22px 110px;
+  max-width: 1200px; margin: 0 auto;
+  position: relative; z-index: 1;
+  animation: secIn .4s ease;
+}
+.sec.on { display: block; }
+@keyframes secIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.85rem; font-weight: 800;
+  background: linear-gradient(135deg, #fff 30%, var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+}
+.sec-sub { color: var(--dim); font-size: 13px; margin-bottom: 26px; }
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  box-shadow: 0 0 10px rgba(0,255,136,.4);
+  margin-bottom: 24px;
+}
+
+/* ===================== AUTH ===================== */
+.auth-pg {
+  min-height: 100vh; display: none;
+  align-items: center; justify-content: center;
+  padding: 20px; position: relative; z-index: 1;
+}
+.auth-pg.on { display: flex; }
+.auth-box {
+  width: 100%; max-width: 410px;
+  background: rgba(13,15,24,.92);
+  border: 1px solid var(--card-b);
+  border-radius: 22px; padding: 38px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 28px 70px rgba(0,0,0,.55);
+}
+.auth-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800; color: var(--green);
+  margin-bottom: 26px; letter-spacing: 1px;
+  display: flex; align-items: center; gap: 8px;
+}
+.auth-box h2 { font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; margin-bottom:5px; }
+.auth-box .sub { color:var(--dim); font-size:13px; margin-bottom:24px; }
+.fg { margin-bottom: 13px; }
+.fg label { display:block; font-size:10px; font-weight:700; color:var(--dim); margin-bottom:5px; letter-spacing:.8px; text-transform:uppercase; }
+.fg input, .fg select {
+  width: 100%;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 9px;
+  padding: 11px 15px;
+  color: var(--text); font-size: 14px;
+  outline: none; transition: .2s;
+  font-family: 'Inter', sans-serif;
+}
+.fg input:focus, .fg select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,255,136,.09); }
+.fg select option { background: #1a1f2e; color: var(--text); }
+.auth-sw { text-align:center; margin-top:16px; font-size:13px; color:var(--dim); }
+.auth-sw a { color:var(--green); cursor:pointer; font-weight:600; }
+.auth-sw a:hover { text-decoration: underline; }
+.demo-hint { text-align:center; margin-top:12px; font-size:11px; color:var(--dim2); }
+
+/* ===================== STATS ===================== */
+.stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:13px; margin-bottom:20px; }
+.stat-card {
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content:'';
+  position:absolute; top:-28px; right:-28px;
+  width:85px; height:85px;
+  background: radial-gradient(circle, rgba(0,255,136,.1), transparent);
+  border-radius:50%;
+}
+.s-label { font-size:10px; font-weight:700; color:var(--dim); text-transform:uppercase; letter-spacing:1.2px; margin-bottom:9px; display:flex; align-items:center; gap:6px; }
+.s-val   { font-family:'Syne',sans-serif; font-size:1.85rem; font-weight:800; color:var(--green); }
+.s-val.w { color:var(--text); }
+.s-val.y { color:var(--yellow); }
+.s-hint  { font-size:10px; color:var(--dim2); margin-top:3px; }
+
+/* CONVERSION CARD */
+.conv-card {
+  background: linear-gradient(135deg, rgba(0,255,136,.06), rgba(0,204,106,.02));
+  border: 1px solid rgba(0,255,136,.16);
+  border-radius: 18px; padding: 20px 26px;
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:18px; flex-wrap:wrap; gap:12px;
+}
+.conv-card h3 { font-family:'Syne',sans-serif; font-size:.9rem; font-weight:700; margin-bottom:3px; }
+.conv-card p  { color:var(--dim); font-size:12px; }
+.conv-rate    { font-family:'Syne',sans-serif; font-size:1.25rem; font-weight:800; color:var(--green); }
+
+/* PROGRESS */
+.prog-card { padding:20px; border-radius:18px; background:var(--card); border:1px solid var(--card-b); margin-bottom:18px; }
+.prog-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
+.prog-head h3 { font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; }
+.prog-head p  { color:var(--dim); font-size:11px; margin-top:2px; }
+.pct-lbl { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:800; color:var(--green); }
+.bar     { height:5px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; margin-bottom:7px; }
+.bar-fill{ height:100%; background:linear-gradient(90deg,var(--green2),var(--green)); border-radius:10px; transition:width 1s ease; }
+.bar-meta{ display:flex; justify-content:space-between; font-size:10px; color:var(--dim); }
+
+/* DAILY BONUS */
+.bonus-card {
+  background: linear-gradient(135deg, rgba(240,192,0,.07), rgba(255,149,0,.03));
+  border: 1px solid rgba(240,192,0,.16);
+  border-radius: 18px; padding: 20px 26px;
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:18px; flex-wrap:wrap; gap:12px;
+}
+.bonus-card h3 { font-family:'Syne',sans-serif; font-size:.9rem; font-weight:700; margin-bottom:3px; }
+.bonus-card p  { color:var(--dim); font-size:12px; }
+#b-timer { font-size:11px; color:var(--yellow); margin-top:4px; font-weight:600; }
+
+/* REFERRAL */
+.ref-card { padding:20px; border-radius:18px; background:var(--card); border:1px solid var(--card-b); }
+.ref-card h3 { font-family:'Syne',sans-serif; font-size:.9rem; font-weight:700; margin-bottom:3px; }
+.ref-card p  { color:var(--dim); font-size:12px; margin-bottom:11px; }
+.ref-row { display:flex; gap:9px; }
+.ref-row input { flex:1; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:9px; padding:9px 13px; color:var(--dim); font-size:12px; outline:none; }
+
+/* ===================== TASKS ===================== */
+.tasks-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(295px,1fr)); gap:16px; }
+.task-card  { padding:22px; position:relative; overflow:hidden; }
+.task-card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--green2),var(--green)); opacity:0; transition:.3s; }
+.task-card:hover::after { opacity:1; }
+
+.t-icon { width:44px; height:44px; border-radius:11px; background:var(--green-glow); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:13px; }
+.task-card h3 { font-family:'Syne',sans-serif; font-size:.92rem; font-weight:700; margin-bottom:5px; }
+.task-card p  { color:var(--dim); font-size:12px; line-height:1.65; margin-bottom:11px; }
+.t-reward { display:inline-flex; align-items:center; gap:5px; background:rgba(0,255,136,.07); border:1px solid rgba(0,255,136,.16); border-radius:7px; padding:3px 11px; font-size:12px; font-weight:700; color:var(--green); margin-bottom:13px; }
+.t-badge  { position:absolute; top:13px; right:13px; border-radius:6px; padding:3px 8px; font-size:9px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; }
+.t-badge.hot  { background:rgba(255,77,77,.1);   border:1px solid rgba(255,77,77,.22);  color:var(--red);    }
+.t-badge.new  { background:rgba(0,255,136,.09);  border:1px solid rgba(0,255,136,.2);   color:var(--green);  }
+.t-badge.easy { background:rgba(240,192,0,.1);   border:1px solid rgba(240,192,0,.2);   color:var(--yellow); }
+.t-badge.top  { background:rgba(167,139,250,.1); border:1px solid rgba(167,139,250,.2); color:var(--purple); }
+.t-badge.fast { background:rgba(56,189,248,.1);  border:1px solid rgba(56,189,248,.2);  color:var(--blue);   }
+.t-badge.done { background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:var(--dim);    }
+
+/* PROOF BOX */
+.proof-box {
+  margin-top:13px;
+  background: rgba(240,192,0,.04);
+  border: 1px solid rgba(240,192,0,.16);
+  border-radius: 11px; padding:14px;
+  animation: secIn .3s ease;
+}
+.proof-ttl { font-size:11px; color:var(--yellow); font-weight:700; margin-bottom:9px; display:flex; align-items:center; gap:6px; }
+.proof-box input[type="file"] { font-size:12px; color:var(--dim); cursor:pointer; width:100%; }
+.proof-box input[type="file"]::file-selector-button {
+  background: rgba(240,192,0,.1);
+  border: 1px solid rgba(240,192,0,.22);
+  color: var(--yellow);
+  padding: 5px 11px; border-radius:6px;
+  cursor:pointer; font-size:11px; font-weight:700;
+  margin-right:9px; transition:.2s;
+}
+.proof-box input[type="file"]::file-selector-button:hover { background:rgba(240,192,0,.18); }
+.proof-ok { margin-top:9px; font-size:12px; color:var(--green); display:none; align-items:center; gap:6px; font-weight:600; }
+
+/* ===================== WITHDRAW ===================== */
+.wd-wrap  { max-width:510px; margin:0 auto; }
+.mth-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:18px; }
+.mth-btn  { background:var(--card); border:2px solid var(--card-b); border-radius:13px; padding:16px; text-align:center; cursor:pointer; transition:.25s; }
+.mth-btn.on { border-color:var(--green); background:var(--green-glow); }
+.mth-btn i  { font-size:24px; display:block; margin-bottom:7px; color:var(--dim); transition:.25s; }
+.mth-btn.on i { color:var(--green); }
+.mth-btn span { font-size:13px; font-weight:700; font-family:'Syne',sans-serif; }
+.wd-limit { background:rgba(255,77,77,.04); border:1px solid rgba(255,77,77,.12); border-radius:9px; padding:11px 15px; display:flex; align-items:center; gap:9px; font-size:13px; color:var(--red); margin-bottom:16px; }
+.pkr-preview { background:rgba(0,255,136,.04); border:1px solid var(--card-b); border-radius:9px; padding:13px 15px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--dim); }
+.pkr-val { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:800; color:var(--green); }
+
+/* ===================== ADMIN ===================== */
+.adm-gate { max-width:350px; margin:0 auto; text-align:center; }
+.adm-gate .icon { font-size:3.2rem; margin-bottom:12px; }
+.adm-gate h2 { font-family:'Syne',sans-serif; font-size:1.35rem; font-weight:800; color:var(--red); margin-bottom:5px; }
+.adm-gate p  { color:var(--dim); font-size:13px; margin-bottom:20px; }
+.adm-panel   { display:none; }
+.adm-panel.on{ display:block; animation:secIn .3s ease; }
+.adm-sec  { margin-bottom:28px; }
+.adm-sec-t{ font-family:'Syne',sans-serif; font-size:.9rem; font-weight:700; color:var(--green); margin-bottom:12px; display:flex; align-items:center; gap:7px; }
+.adm-cnt  { background:rgba(0,255,136,.09); border:1px solid rgba(0,255,136,.18); border-radius:18px; padding:2px 10px; font-size:11px; }
+.atbl { width:100%; border-collapse:collapse; font-size:12px; }
+.atbl th { background:rgba(0,255,136,.04); color:var(--dim); font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; padding:9px 13px; text-align:left; border-bottom:1px solid var(--card-b); }
+.atbl td { padding:9px 13px; border-bottom:1px solid rgba(255,255,255,.025); vertical-align:middle; }
+.atbl tr:hover td { background:rgba(0,255,136,.012); }
+.pill     { display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:20px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+.pill.pend{ background:rgba(240,192,0,.1); color:var(--yellow); }
+.pill.appr{ background:rgba(0,255,136,.1); color:var(--green); }
+.divider  { height:1px; background:linear-gradient(90deg,transparent,rgba(0,255,136,.1),transparent); margin:24px 0; }
+
+/* ===================== FOOTER ===================== */
+.site-footer {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 18px 22px 6px;
+  font-size: 11px; color: var(--dim2);
+}
+.site-footer a.hidden-admin {
+  color: transparent;
+  font-size: 8px;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  padding: 2px;
+}
+.site-footer a.hidden-admin:hover { color: transparent; }
+
+/* ===================== BOTTOM NAV ===================== */
+.bnav {
+  display:none;
+  position:fixed; bottom:0; left:0; right:0;
+  background:rgba(10,11,16,.97);
+  backdrop-filter:blur(24px);
+  border-top:1px solid rgba(0,255,136,.07);
+  padding: 7px 0 calc(6px + env(safe-area-inset-bottom));
+  z-index:400;
+}
+.bnav-items { display:flex; justify-content:space-around; }
+.bnav-item  { display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; padding:7px 18px; border-radius:11px; transition:.2s; }
+.bnav-item i    { font-size:18px; color:var(--dim); transition:.2s; }
+.bnav-item span { font-size:9px;  font-weight:700; color:var(--dim); letter-spacing:.5px; text-transform:uppercase; }
+.bnav-item.on i, .bnav-item.on span { color:var(--green); }
+.bnav-item.on   { background:var(--green-glow); }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .nav-links { display:none; }
+  .bnav      { display:block; }
+  .sec       { padding:18px 15px 90px; }
+  .sec-title { font-size:1.5rem; }
+  .stats-row { grid-template-columns:1fr 1fr; }
+  .tasks-grid{ grid-template-columns:1fr; }
+  .auth-box  { padding:26px 20px; }
+}
+@media (max-width: 400px) { .stats-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ==================== LOADER ==================== -->
+<div id="loader">
+  <div class="ld-logo">⚡ ALI EARN HUB</div>
+  <div class="ld-sub">TASK-BASED EARNING PLATFORM</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- ==================== TOASTS ==================== -->
+<div id="toast-wrap"></div>
+
+<!-- ==================== NAV ==================== -->
+<nav id="main-nav" style="display:none;">
+  <div class="nav-in">
+    <div class="logo" onclick="nav('dashboard')">⚡ ALI <span>EARN HUB</span></div>
+    <ul class="nav-links">
+      <li><a id="nl-dashboard" onclick="nav('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+      <li><a id="nl-tasks"     onclick="nav('tasks')"><i class="fas fa-bolt"></i> Tasks</a></li>
+      <li><a id="nl-withdraw"  onclick="nav('withdraw')"><i class="fas fa-wallet"></i> Withdraw</a></li>
+    </ul>
+    <div class="nav-r">
+      <div class="pts-badge" id="nav-pts">0 PTS</div>
+      <button class="btn-outline btn-sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== LOGIN ==================== -->
+<div id="pg-login" class="auth-pg on">
+  <div class="auth-box">
+    <div class="auth-logo">⚡ ALI EARN HUB</div>
+    <h2>Welcome Back</h2>
+    <div class="sub">Login to start earning real money daily.</div>
+    <div class="fg"><label>Email Address</label><input type="email" id="li-em" placeholder="you@example.com" autocomplete="email"></div>
+    <div class="fg"><label>Password</label><input type="password" id="li-pw" placeholder="••••••••" autocomplete="current-password"></div>
+    <button class="btn btn-full" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Login to Dashboard</button>
+    <div class="auth-sw">New here? <a onclick="authPage('signup')">Create Free Account</a></div>
+    <div class="demo-hint">Demo: enter any email + any password</div>
+  </div>
+</div>
+
+<!-- ==================== SIGNUP ==================== -->
+<div id="pg-signup" class="auth-pg">
+  <div class="auth-box">
+    <div class="auth-logo">⚡ ALI EARN HUB</div>
+    <h2>Join Ali Earn Hub</h2>
+    <div class="sub">10,000+ users earning daily. It's 100% free.</div>
+    <div class="fg"><label>Full Name</label><input type="text" id="su-nm" placeholder="Muhammad Ali"></div>
+    <div class="fg"><label>Email Address</label><input type="email" id="su-em" placeholder="you@example.com"></div>
+    <div class="fg"><label>Create Password</label><input type="password" id="su-pw" placeholder="Min 6 characters"></div>
+    <button class="btn btn-full" onclick="doSignup()"><i class="fas fa-user-plus"></i> Create Free Account</button>
+    <div class="auth-sw">Have an account? <a onclick="authPage('login')">Login</a></div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="main-app" style="display:none;">
+
+  <!-- ===== DASHBOARD ===== -->
+  <div class="sec on" id="sec-dashboard">
+    <div class="glow-line"></div>
+    <div class="sec-title">Dashboard</div>
+    <div class="sec-sub">Welcome back, <span id="u-name" style="color:var(--green);font-weight:600;"></span> — your earning overview.</div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="s-label"><i class="fas fa-coins"></i> Total Balance</div>
+        <div class="s-val" id="s-total">0</div>
+        <div class="s-hint">Points accumulated</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-label"><i class="fas fa-chart-bar"></i> Today's Profit</div>
+        <div class="s-val y" id="s-today">0</div>
+        <div class="s-hint">Points earned today</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-label"><i class="fas fa-check-double"></i> Tasks Done</div>
+        <div class="s-val w" id="s-tasks">0</div>
+        <div class="s-hint">Completed total</div>
+      </div>
+    </div>
+
+    <!-- Conversion -->
+    <div class="conv-card">
+      <div>
+        <h3>💱 Points Conversion Rate</h3>
+        <p>Withdraw directly to Easypaisa or JazzCash</p>
+      </div>
+      <div class="conv-rate">1000 PTS = 100 PKR</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="prog-card">
+      <div class="prog-head">
+        <div>
+          <h3>Withdrawal Progress</h3>
+          <p>Need <b>5,000 PTS</b> to request a withdrawal</p>
+        </div>
+        <div class="pct-lbl" id="dash-pct">0%</div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="dash-bar" style="width:0%;"></div></div>
+      <div class="bar-meta"><span id="dash-cur">0 PTS</span><span>5,000 PTS</span></div>
+    </div>
+
+    <!-- Daily Bonus — ONLY ad placement on the site -->
+    <div class="bonus-card">
+      <div>
+        <h3>🎁 Daily Bonus</h3>
+        <p>Claim your free +50 Points every 24 hours</p>
+        <div id="b-timer"></div>
+      </div>
+      <button class="btn" id="b-btn" onclick="claimBonus()"><i class="fas fa-gift"></i> Claim +50 PTS</button>
+    </div>
+
+    <!-- Referral -->
+    <div class="ref-card">
+      <h3>🔗 Refer &amp; Earn</h3>
+      <p>Share your referral link and earn 10% of every task your friends complete.</p>
+      <div class="ref-row">
+        <input type="text" id="ref-link" readonly>
+        <button class="btn" onclick="copyRef()"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TASKS ===== -->
+  <div class="sec" id="sec-tasks">
+    <div class="glow-line"></div>
+    <div class="sec-title">Earn Tasks</div>
+    <div class="sec-sub">Click "Start Task" — the CPAGrip offer opens instantly. Return here and upload your proof to get paid.</div>
+    <div class="tasks-grid" id="tasks-grid"></div>
+  </div>
+
+  <!-- ===== WITHDRAW ===== -->
+  <div class="sec" id="sec-withdraw">
+    <div class="glow-line"></div>
+    <div class="sec-title">Withdraw Funds</div>
+    <div class="sec-sub">Instant transfers to your mobile wallet.</div>
+    <div class="wd-wrap">
+
+      <!-- Balance bar -->
+      <div class="prog-card" style="margin-bottom:16px;">
+        <div class="prog-head">
+          <div><h3>Your Balance</h3><p>Minimum withdrawal is 5,000 PTS</p></div>
+          <div class="pct-lbl" id="wd-pct">0%</div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="wd-bar" style="width:0%;"></div></div>
+        <div class="bar-meta"><span id="wd-cur">0 PTS</span><span>5,000 PTS</span></div>
+      </div>
+
+      <div class="wd-limit"><i class="fas fa-exclamation-triangle"></i> Minimum withdrawal: <strong style="margin-left:4px;">5,000 PTS = 500 PKR</strong></div>
+
+      <div class="card" style="padding:26px;">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:13px;font-size:.9rem;">Select Payment Method</div>
+        <div class="mth-grid">
+          <div class="mth-btn on" id="m-ep" onclick="setMethod('easypaisa')">
+            <i class="fas fa-mobile-alt"></i><span>Easypaisa</span>
+          </div>
+          <div class="mth-btn" id="m-jc" onclick="setMethod('jazzcash')">
+            <i class="fas fa-credit-card"></i><span>JazzCash</span>
+          </div>
+        </div>
+        <div class="fg"><label>Account Number</label><input type="tel" id="wd-acc" placeholder="03XXXXXXXXX" maxlength="11"></div>
+        <div class="fg"><label>Account Holder Name</label><input type="text" id="wd-nm" placeholder="Full name on account"></div>
+        <div class="fg"><label>Amount in Points</label><input type="number" id="wd-pts" placeholder="Minimum 5000" min="5000" oninput="calcPKR()"></div>
+        <div class="pkr-preview">
+          <span>You will receive:</span>
+          <span class="pkr-val" id="pkr-val">0 PKR</span>
+        </div>
+        <button class="btn btn-full" onclick="doWithdraw()"><i class="fas fa-paper-plane"></i> Submit Withdrawal Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN (hidden — accessed via footer link) ===== -->
+  <div class="sec" id="sec-admin">
+    <div class="glow-line"></div>
+
+    <!-- Gate -->
+    <div id="adm-gate" class="adm-gate">
+      <div class="icon">🔐</div>
+      <h2>Admin Access Only</h2>
+      <p>Enter the secret admin password to access the control panel.</p>
+      <div class="fg"><input type="password" id="adm-pw" placeholder="Admin password" style="text-align:center;" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+      <button class="btn btn-full" style="margin-top:8px;" onclick="adminLogin()"><i class="fas fa-unlock"></i> Unlock Panel</button>
+    </div>
+
+    <!-- Panel -->
+    <div id="adm-panel" class="adm-panel">
+      <div class="sec-title" style="font-size:1.45rem;margin-bottom:4px;">
+        <i class="fas fa-shield-alt" style="color:var(--red);margin-right:8px;font-size:1.1rem;"></i>Admin Control Panel
+      </div>
+      <div class="sec-sub">Manage task links, approve proofs, and monitor users.</div>
+
+      <!-- Links editor -->
+      <div class="adm-sec">
+        <div class="adm-sec-t"><i class="fas fa-link"></i> Update CPAGrip Task Links</div>
+        <div class="card" style="padding:22px;">
+          <div id="adm-links"></div>
+          <button class="btn" style="margin-top:13px;" onclick="saveLinks()"><i class="fas fa-save"></i> Save All Links</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Submissions -->
+      <div class="adm-sec">
+        <div class="adm-sec-t">
+          <i class="fas fa-images"></i> Proof Submissions
+          <span class="adm-cnt" id="sub-cnt">0</span>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="atbl">
+            <thead><tr><th>#</th><th>Task</th><th>User</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="subs-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Users -->
+      <div class="adm-sec">
+        <div class="adm-sec-t">
+          <i class="fas fa-users"></i> Registered Users
+          <span class="adm-cnt" id="usr-cnt">0</span>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="atbl">
+            <thead><tr><th>Name</th><th>Email</th><th>Points</th><th>Tasks</th><th>Joined</th></tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <div class="bnav">
+    <div class="bnav-items">
+      <div class="bnav-item on" id="bn-dashboard" onclick="nav('dashboard')"><i class="fas fa-chart-line"></i><span>Home</span></div>
+      <div class="bnav-item"    id="bn-tasks"     onclick="nav('tasks')">    <i class="fas fa-bolt"></i>      <span>Tasks</span></div>
+      <div class="bnav-item"    id="bn-withdraw"  onclick="nav('withdraw')"> <i class="fas fa-wallet"></i>   <span>Wallet</span></div>
+    </div>
+  </div>
+
+  <!-- ===== HIDDEN FOOTER ===== -->
+  <footer class="site-footer">
+    <span style="color:var(--dim2);">© 2025 Ali Earn Hub. All rights reserved.</span>
+    <!-- Hidden admin access — transparent, invisible to regular users -->
+    <a class="hidden-admin" onclick="revealAdmin()" title="">·</a>
+  </footer>
+
+</div><!-- /main-app -->
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* ============================================================
+   CONFIG — UPDATED LINKS (no Adsterra banner anywhere)
+   Daily Bonus ONLY uses the ONE Adsterra smartlink below.
+   All tasks ONLY use CPAGrip links.
+   ============================================================ */
+const ADMIN_PW = 'admin786';
+
+/* ONE Adsterra smartlink — ONLY used for Daily Bonus button */
+const ADSTERRA_BONUS = 'https://www.profitablecpmratenetwork.com/af5sff7er?key=66dd1da5b8b51e17171a2bb8ad979781';
+
+/* 5 CPAGrip task links — as specified in prompt */
+let TASK_LINKS = [
+  'https://singingfiles.com/show.php?l=0&u=2514627&id=74385',
+  'https://singingfiles.com/show.php?l=0&u=2514627&id=74386',
+  'https://singingfiles.com/show.php?l=0&u=2514627&id=74388',
+  'https://singingfiles.com/show.php?l=0&u=2514627&id=59479',
+  'https://singingfiles.com/show.php?l=0&u=2514627&id=59478'
+];
+
+const TASKS = [
+  { id:0, icon:'📱', title:'Samsung Galaxy Offer',  desc:'Complete the exclusive Samsung offer. Takes 2–3 min and pays the most.',     pts:500, badge:'hot'  },
+  { id:1, icon:'🎁', title:'Reward Bonus Unlock',   desc:'Unlock a digital reward bonus by filling this quick offer form.',            pts:400, badge:'new'  },
+  { id:2, icon:'📋', title:'Quick Survey Task',     desc:'Answer a short product survey and earn points credited instantly.',          pts:250, badge:'easy' },
+  { id:3, icon:'📲', title:'App Install & Open',    desc:'Download the featured app, open it once, and claim your top reward.',       pts:600, badge:'top'  },
+  { id:4, icon:'📧', title:'Email Reward Claim',    desc:'Submit your email to claim a special digital reward offer.',                 pts:300, badge:'fast' }
+];
+
+/* ============================================================
+   STATE & STORAGE
+   ============================================================ */
+let app = { user: null, users: [], subs: [], proofDone: {} };
+
+const load  = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const save  = (k, v) =>   localStorage.setItem(k, JSON.stringify(v));
+const sync  = ()     => { const i = app.users.findIndex(u => u.email === app.user.email); if (i>=0) app.users[i] = app.user; save('aeh_u', app.users); };
+const getU  = e      =>   app.users.find(u => u.email === e) || null;
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+window.addEventListener('load', () => {
+  app.users = load('aeh_u', []);
+  app.subs  = load('aeh_s', []);
+  setTimeout(() => {
+    const ld = document.getElementById('loader');
+    ld.classList.add('hide');
+    setTimeout(() => { ld.style.display = 'none'; }, 520);
+    init();
+  }, 1500);
+});
+
+function init() {
+  const e = localStorage.getItem('aeh_cur');
+  if (e) { const u = getU(e); if (u) { app.user = u; showApp(); return; } }
+  authPage('login');
+}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+function authPage(mode) {
+  ['login','signup'].forEach(m => {
+    const el = document.getElementById('pg-' + m);
+    el.classList.toggle('on', m === mode);
+    el.style.display = m === mode ? 'flex' : 'none';
+  });
+  document.getElementById('main-nav').style.display = 'none';
+  document.getElementById('main-app').style.display = 'none';
+}
+
+function doLogin() {
+  const em = document.getElementById('li-em').value.trim();
+  const pw = document.getElementById('li-pw').value;
+  if (!em || !pw) { toast('Please fill in all fields.', 'err'); return; }
+  let u = getU(em);
+  if (!u) { u = mkUser('User', em, pw); toast('Account created & logged in!', 'ok'); }
+  else { toast('Login successful! Welcome back. 👋', 'ok'); }
+  localStorage.setItem('aeh_cur', em);
+  app.user = u;
+  showApp();
+}
+
+function doSignup() {
+  const nm = document.getElementById('su-nm').value.trim();
+  const em = document.getElementById('su-em').value.trim();
+  const pw = document.getElementById('su-pw').value;
+  if (!nm || !em || !pw) { toast('Please fill in all fields.', 'err'); return; }
+  if (pw.length < 6)     { toast('Password must be at least 6 characters.', 'err'); return; }
+  if (getU(em))          { toast('Email already registered. Please login.', 'err'); return; }
+  const u = mkUser(nm, em, pw);
+  localStorage.setItem('aeh_cur', em);
+  app.user = u;
+  toast('Account created! Welcome to Ali Earn Hub 🎉', 'ok');
+  showApp();
+}
+
+function mkUser(nm, em, pw) {
+  const u = { name:nm, email:em, pass:pw, pts:0, todayPts:0, tasks:0, joined:new Date().toLocaleDateString(), lastBonus:'' };
+  app.users.push(u);
+  save('aeh_u', app.users);
+  return u;
+}
+
+function logout() {
+  localStorage.removeItem('aeh_cur');
+  app.user = null;
+  app.proofDone = {};
+  authPage('login');
+  toast('Logged out successfully.', 'inf');
+}
+
+/* ============================================================
+   SHOW APP
+   ============================================================ */
+function showApp() {
+  ['pg-login','pg-signup'].forEach(id => {
+    document.getElementById(id).classList.remove('on');
+    document.getElementById(id).style.display = 'none';
+  });
+  document.getElementById('main-nav').style.display = 'block';
+  document.getElementById('main-app').style.display = 'block';
+  renderTasks();
+  updateUI();
+  startBonusTimer();
+  nav('dashboard');
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function nav(page) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  document.getElementById('sec-' + page).classList.add('on');
+
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('on'));
+  const nl = document.getElementById('nl-' + page);
+  if (nl) nl.classList.add('on');
+
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('on'));
+  const bn = document.getElementById('bn-' + page);
+  if (bn) bn.classList.add('on');
+
+  if (page === 'withdraw') updateWdUI();
+  if (page === 'admin')    renderAdmin();
+  window.scrollTo(0, 0);
+}
+
+/* Admin reveal via hidden footer dot */
+function revealAdmin() {
+  nav('admin');
+  /* Reset gate so password is required each time */
+  document.getElementById('adm-gate').style.display  = 'block';
+  document.getElementById('adm-panel').classList.remove('on');
+}
+
+/* ============================================================
+   UI UPDATE
+   ============================================================ */
+function updateUI() {
+  const u = app.user;
+  if (!u) return;
+  document.getElementById('u-name').textContent   = u.name;
+  document.getElementById('s-total').textContent  = u.pts.toLocaleString();
+  document.getElementById('s-today').textContent  = u.todayPts.toLocaleString();
+  document.getElementById('s-tasks').textContent  = u.tasks;
+  document.getElementById('nav-pts').textContent  = u.pts.toLocaleString() + ' PTS';
+  document.getElementById('ref-link').value = `aliearn.com/ref?u=${u.email.split('@')[0]}`;
+
+  const pct = Math.min((u.pts / 5000) * 100, 100);
+  document.getElementById('dash-bar').style.width  = pct + '%';
+  document.getElementById('dash-pct').textContent  = Math.floor(pct) + '%';
+  document.getElementById('dash-cur').textContent  = u.pts.toLocaleString() + ' PTS';
+}
+
+/* ============================================================
+   DAILY BONUS
+   — Step 1: Open the ONE Adsterra smartlink in new tab
+   — Step 2: Instantly award +50 PTS on the site
+   ============================================================ */
+function claimBonus() {
+  const u = app.user;
+  const today = new Date().toDateString();
+  if (u.lastBonus === today) { toast('Already claimed! Come back tomorrow.', 'err'); return; }
+
+  /* Open the SINGLE Adsterra smartlink */
+  window.open(ADSTERRA_BONUS, '_blank');
+
+  /* Award +50 PTS immediately */
+  u.pts += 50;
+  u.todayPts += 50;
+  u.lastBonus = today;
+  sync();
+  updateUI();
+  toast('🎁 Bonus Claimed! +50 PTS added to your balance.', 'ok');
+  startBonusTimer();
+}
+
+function startBonusTimer() {
+  const u      = app.user;
+  if (!u) return;
+  const timerEl = document.getElementById('b-timer');
+  const btn     = document.getElementById('b-btn');
+  const today   = new Date().toDateString();
+
+  if (u.lastBonus === today) {
+    btn.disabled = true; btn.style.opacity = '.42';
+    const midnight = new Date(); midnight.setHours(24, 0, 0, 0);
+    const tick = () => {
+      const d = midnight - Date.now();
+      if (d <= 0) { timerEl.textContent = '✅ Ready to claim!'; btn.disabled = false; btn.style.opacity = '1'; return; }
+      const h = String(Math.floor(d/3600000)).padStart(2,'0');
+      const m = String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+      const s = String(Math.floor((d%60000)/1000)).padStart(2,'0');
+      timerEl.textContent = `⏰ Next claim in: ${h}h ${m}m ${s}s`;
+      setTimeout(tick, 1000);
+    };
+    tick();
+  } else {
+    timerEl.textContent = '✅ Ready to claim now!';
+    btn.disabled = false; btn.style.opacity = '1';
+  }
+}
+
+/* ============================================================
+   TASKS
+   — On "Start Task": Open CPAGrip link DIRECTLY (no redirect)
+   — Instantly show the proof upload section below the card
+   ============================================================ */
+function renderTasks() {
+  const grid = document.getElementById('tasks-grid');
+  grid.innerHTML = '';
+  TASKS.forEach(t => {
+    const done = app.proofDone[t.id] || false;
+    const div  = document.createElement('div');
+    div.className = 'card task-card';
+    div.id = 'tc-' + t.id;
+    div.innerHTML = `
+      <span class="t-badge ${t.badge}" id="tb-${t.id}">${t.badge.toUpperCase()}</span>
+      <div class="t-icon">${t.icon}</div>
+      <h3>${t.title}</h3>
+      <p>${t.desc}</p>
+      <div class="t-reward"><i class="fas fa-coins"></i> +${t.pts} PTS</div>
+      <div id="ta-${t.id}">
+        ${done
+          ? `<button class="btn" disabled style="opacity:.45;cursor:default;"><i class="fas fa-check"></i> Proof Submitted</button>`
+          : `<button class="btn btn-full" onclick="startTask(${t.id})"><i class="fas fa-external-link-alt"></i> Start Task</button>`
+        }
+      </div>
+      <div id="pb-${t.id}" style="display:${done ? 'none' : 'none'};">
+        <div class="proof-box">
+          <div class="proof-ttl"><i class="fas fa-camera-retro"></i> Upload Screenshot Proof to Claim Your Reward</div>
+          <input type="file" id="pf-${t.id}" accept="image/*" onchange="submitProof(${t.id})">
+          <div class="proof-ok" id="po-${t.id}"><i class="fas fa-check-circle"></i> Proof submitted! +${t.pts} PTS credited.</div>
+        </div>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function startTask(id) {
+  /* CRITICAL: Open ONLY the CPAGrip link — no Adsterra, no redirect */
+  window.open(TASK_LINKS[id] !== undefined ? TASK_LINKS[id] : TASK_LINKS[0], '_blank');
+
+  /* Instantly show proof upload section */
+  document.getElementById('pb-' + id).style.display = 'block';
+  toast('Task opened! Complete it, then upload your screenshot proof below.', 'inf');
+}
+
+function submitProof(id) {
+  const file = document.getElementById('pf-' + id).files[0];
+  if (!file) return;
+  const u = app.user;
+  const t = TASKS[id];
+
+  /* Save submission record */
+  app.subs.push({
+    id: Date.now(), taskId: id, taskName: t.title,
+    user: u.name, email: u.email,
+    time: new Date().toLocaleString(),
+    status: 'pending',
+    pts: t.pts, file: file.name
+  });
+  save('aeh_s', app.subs);
+
+  /* Credit points */
+  u.pts      += t.pts;
+  u.todayPts += t.pts;
+  u.tasks    += 1;
+  sync();
+  updateUI();
+
+  /* Mark done */
+  app.proofDone[id] = true;
+  document.getElementById('po-' + id).style.display = 'flex';
+  document.getElementById('ta-' + id).innerHTML =
+    `<button class="btn" disabled style="opacity:.45;cursor:default;"><i class="fas fa-check"></i> Proof Submitted</button>`;
+  const tb = document.getElementById('tb-' + id);
+  tb.className = 't-badge done';
+  tb.textContent = 'DONE';
+
+  toast(`✅ Proof submitted! +${t.pts} PTS added to your balance.`, 'ok');
+}
+
+/* ============================================================
+   WITHDRAW
+   ============================================================ */
+let wdMethod = 'easypaisa';
+
+function setMethod(m) {
+  wdMethod = m;
+  document.getElementById('m-ep').classList.toggle('on', m === 'easypaisa');
+  document.getElementById('m-jc').classList.toggle('on', m === 'jazzcash');
+}
+
+function updateWdUI() {
+  const u = app.user; if (!u) return;
+  const pct = Math.min((u.pts / 5000) * 100, 100);
+  document.getElementById('wd-bar').style.width = pct + '%';
+  document.getElementById('wd-pct').textContent = Math.floor(pct) + '%';
+  document.getElementById('wd-cur').textContent = u.pts.toLocaleString() + ' PTS';
+}
+
+function calcPKR() {
+  const pts = parseInt(document.getElementById('wd-pts').value) || 0;
+  document.getElementById('pkr-val').textContent = Math.floor((pts / 1000) * 100) + ' PKR';
+}
+
+function doWithdraw() {
+  const u   = app.user;
+  const acc = document.getElementById('wd-acc').value.trim();
+  const nm  = document.getElementById('wd-nm').value.trim();
+  const pts = parseInt(document.getElementById('wd-pts').value);
+  if (!acc || !nm || !pts) { toast('Please fill all fields.', 'err'); return; }
+  if (pts < 5000)          { toast('Minimum 5,000 PTS required to withdraw.', 'err'); return; }
+  if (u.pts < pts)         { toast('Insufficient points balance.', 'err'); return; }
+
+  const pkr = Math.floor((pts / 1000) * 100);
+  u.pts -= pts;
+  sync();
+  updateUI();
+  updateWdUI();
+  ['wd-acc','wd-nm','wd-pts'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pkr-val').textContent = '0 PKR';
+  toast(`✅ Withdrawal of ${pkr} PKR via ${wdMethod} submitted! Processing in 24–48 hours.`, 'ok');
+}
+
+/* ============================================================
+   REFERRAL
+   ============================================================ */
+function copyRef() {
+  const v = document.getElementById('ref-link').value;
+  navigator.clipboard.writeText(v).catch(() => {});
+  toast('Referral link copied to clipboard! 🔗', 'ok');
+}
+
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
+function adminLogin() {
+  const pw = document.getElementById('adm-pw').value;
+  if (pw === ADMIN_PW) {
+    document.getElementById('adm-gate').style.display  = 'none';
+    document.getElementById('adm-panel').classList.add('on');
+    renderAdmin();
+    toast('Admin access granted. Welcome. 🛡️', 'ok');
+  } else {
+    toast('Incorrect password. Access denied.', 'err');
+    document.getElementById('adm-pw').value = '';
+  }
+}
+
+function renderAdmin() {
+  renderAdminLinks();
+  renderAdminSubs();
+  renderAdminUsers();
+}
+
+function renderAdminLinks() {
+  const c = document.getElementById('adm-links');
+  if (!c) return;
+  c.innerHTML = TASKS.map((t, i) => `
+    <div style="margin-bottom:13px;">
+      <div style="font-size:10px;font-weight:700;color:var(--dim);margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px;">${t.icon} ${t.title}</div>
+      <input type="text" id="al-${i}" value="${TASK_LINKS[i]}"
+        style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px 13px;color:var(--text);font-size:12px;outline:none;font-family:'Inter',sans-serif;transition:.2s;"
+        onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='rgba(255,255,255,.07)'">
+    </div>`).join('');
+}
+
+function saveLinks() {
+  TASKS.forEach((_, i) => {
+    const el = document.getElementById('al-' + i);
+    if (el && el.value.trim()) TASK_LINKS[i] = el.value.trim();
+  });
+  toast('All task links updated successfully! ✅', 'ok');
+}
+
+function renderAdminSubs() {
+  app.subs = load('aeh_s', []);
+  const tbody = document.getElementById('subs-body');
+  const cnt   = document.getElementById('sub-cnt');
+  if (!tbody) return;
+  cnt.textContent = app.subs.length;
+  if (!app.subs.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--dim);padding:20px;">No submissions yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = app.subs.map((s, i) => `
+    <tr>
+      <td style="color:var(--dim);">${i + 1}</td>
+      <td><b>${s.taskName}</b><br><span style="color:var(--dim);font-size:10px;">${s.file}</span></td>
+      <td>${s.user}<br><span style="color:var(--dim);font-size:10px;">${s.email}</span></td>
+      <td style="color:var(--dim);font-size:10px;">${s.time}</td>
+      <td><span class="pill ${s.status === 'approved' ? 'appr' : 'pend'}">${s.status}</span></td>
+      <td>
+        ${s.status === 'pending'
+          ? `<button class="btn-outline btn-sm" onclick="approveSub(${i})">Approve</button>`
+          : `<span style="color:var(--green);font-size:11px;font-weight:700;">✓ Done</span>`
+        }
+      </td>
+    </tr>`).join('');
+}
+
+function approveSub(idx) {
+  app.subs[idx].status = 'approved';
+  save('aeh_s', app.subs);
+  renderAdminSubs();
+  toast('Submission approved!', 'ok');
+}
+
+function renderAdminUsers() {
+  app.users = load('aeh_u', []);
+  const tbody = document.getElementById('users-body');
+  const cnt   = document.getElementById('usr-cnt');
+  if (!tbody) return;
+  cnt.textContent = app.users.length;
+  if (!app.users.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--dim);padding:20px;">No users yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = app.users.map(u => `
+    <tr>
+      <td><b>${u.name}</b></td>
+      <td style="color:var(--dim);font-size:10px;">${u.email}</td>
+      <td style="color:var(--green);font-weight:700;font-family:'Syne',sans-serif;">${u.pts.toLocaleString()}</td>
+      <td>${u.tasks}</td>
+      <td style="color:var(--dim);font-size:10px;">${u.joined}</td>
+    </tr>`).join('');
+}
+
+/* ============================================================
+   TOAST SYSTEM
+   ============================================================ */
+function toast(msg, type = 'ok') {
+  const wrap = document.getElementById('toast-wrap');
+  const el   = document.createElement('div');
+  el.className = `toast ${type}`;
+  const icons = { ok:'fa-check-circle', err:'fa-times-circle', inf:'fa-info-circle' };
+  el.innerHTML = `<i class="fas ${icons[type] || 'fa-bell'}"></i><span>${msg}</span>`;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 320);
+  }, 3800);
+}
+</script>
+</body>
+</html>
